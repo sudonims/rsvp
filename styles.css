@@ -1,0 +1,684 @@
+:root {
+  --parchment: #faf5ee;
+  --parchment-deep: #f4eadc;
+  --surface: #fdfaf5;
+  --crimson: #8b1218;
+  --crimson-hover: #6e0d12;
+  --espresso: #462218;
+  --ink-muted: #6f5348;
+  --gold: #c59438;
+  --gold-light: #e0be74;
+  --gold-soft: rgba(197, 148, 56, 0.36);
+  --border: #e7d8c2;
+  --error: #a61c24;
+  --radius: 18px;
+  --shadow: 0 18px 48px rgba(70, 34, 24, 0.08);
+  --font-display: "Didot", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-serif: "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-script: "Snell Roundhand", "Apple Chancery", "Brush Script MT", "Segoe Script", cursive;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--espresso);
+  background-color: var(--parchment);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Warm parchment background with subtle petals */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(197, 148, 56, 0.13), transparent 40%),
+    radial-gradient(circle at 88% 15%, rgba(139, 18, 24, 0.08), transparent 36%),
+    radial-gradient(circle at 84% 88%, rgba(197, 148, 56, 0.12), transparent 42%),
+    linear-gradient(180deg, #fbf7f1 0%, #f5ecdf 100%);
+}
+
+.petal {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(70, 34, 24, 0.08));
+}
+
+.petal-1 { top: 8%; left: 7%; transform: rotate(-22deg); }
+.petal-2 { top: 24%; right: 8%; width: 24px; height: 24px; transform: rotate(35deg); }
+.petal-3 { top: 52%; left: 5%; width: 26px; height: 26px; transform: rotate(18deg); }
+.petal-4 { top: 68%; right: 6%; width: 30px; height: 30px; transform: rotate(-30deg); }
+.petal-5 { bottom: 12%; left: 10%; width: 24px; height: 24px; transform: rotate(42deg); }
+.petal-6 { bottom: 6%; right: 12%; width: 22px; height: 22px; transform: rotate(-14deg); }
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+/* Cards styled like fine textured wedding stationery */
+.invite-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.7rem;
+}
+
+.card-inner {
+  border: 1px solid var(--gold-soft);
+  border-radius: calc(var(--radius) - 6px);
+  padding: 2.5rem 2.25rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 65%),
+    var(--surface);
+}
+
+.hero-card .card-inner {
+  text-align: center;
+}
+
+/* Monogram Crest */
+.crest-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.crest-img {
+  width: 184px;
+  height: 184px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
+}
+
+.crest-fallback {
+  display: flex;
+  justify-content: center;
+}
+
+.crest-ring {
+  width: 164px;
+  height: 164px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 4px var(--surface),
+    inset 0 0 0 5px rgba(197, 148, 56, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(255, 252, 245, 0.95) 0%, rgba(244, 234, 220, 0.45) 100%);
+  padding: 0.75rem;
+}
+
+.crest-letters {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #d7a645 0%, #a5701d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.04em;
+}
+
+.crest-caption {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--espresso);
+  letter-spacing: 0.03em;
+}
+
+.crest-heart {
+  color: var(--crimson);
+  font-size: 0.78rem;
+}
+
+/* SAVE the DATE Header */
+.save-the-date {
+  margin: 0.25rem 0 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--espresso);
+}
+
+.std-caps {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.std-script {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 5.8vw, 2.7rem);
+  font-weight: 400;
+  color: var(--espresso);
+  line-height: 0.9;
+  padding: 0 0.1rem;
+}
+
+/* Golden Lotus & Diamond Dividers */
+.lotus-divider,
+.diamond-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.25rem auto;
+  max-width: 340px;
+  color: var(--gold);
+}
+
+.diamond-divider.compact {
+  margin: 0.75rem auto 1rem;
+  max-width: 210px;
+}
+
+.gold-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.lotus-icon {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Couple Names */
+.couple-names {
+  margin: 0.2rem 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.06em;
+}
+
+.couple-names .name-line {
+  display: block;
+  font-size: clamp(1.65rem, 5.2vw, 2.35rem);
+  color: var(--crimson);
+}
+
+.couple-names .amp {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 500;
+  color: var(--gold);
+  margin: 0.08rem 0;
+  line-height: 1;
+}
+
+/* Event Details */
+.event-details {
+  margin: 0.35rem 0 1.2rem;
+}
+
+.wedding-date {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 5.2vw, 2.25rem);
+  font-weight: 600;
+  color: var(--crimson);
+  line-height: 1.15;
+}
+
+.wedding-date sup {
+  font-size: 0.55em;
+  vertical-align: super;
+}
+
+.wedding-day {
+  margin: 0.15rem 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.venue-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.venue-address {
+  margin: 0.2rem auto 0;
+  max-width: 38ch;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.invite-quote {
+  margin: 1.25rem auto 1.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.45;
+  color: var(--espresso);
+}
+
+/* Countdown */
+.countdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--crimson);
+}
+
+.countdown-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-top: 0.22rem;
+}
+
+.countdown-sep {
+  color: var(--gold);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Regards */
+.regards {
+  margin-top: 0.35rem;
+}
+
+.regards-label {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--espresso);
+}
+
+.regards-names {
+  margin: 0.12rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--crimson);
+}
+
+/* Buttons */
+.hero-actions,
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--crimson);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(139, 18, 24, 0.22);
+}
+
+.btn-primary:hover {
+  background-color: var(--crimson-hover);
+  box-shadow: 0 10px 24px rgba(139, 18, 24, 0.28);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.link-btn {
+  margin-top: 1.25rem;
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--crimson);
+}
+
+/* RSVP Form Section */
+.rsvp-header {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--crimson);
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.demo-banner {
+  background: #fdf6e5;
+  border: 1px solid #e4c785;
+  color: #6b4e16;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.demo-banner code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  background: rgba(197, 148, 56, 0.16);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field-group {
+  margin-bottom: 1.15rem;
+}
+
+.field-group label,
+.attendance-fieldset legend {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--espresso);
+  margin-bottom: 0.45rem;
+}
+
+.req {
+  color: var(--crimson);
+}
+
+.opt {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--espresso);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(139, 18, 24, 0.11);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.attendance-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.radio-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.radio-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.radio-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0.95rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.radio-card input:checked + .radio-card-body {
+  border-color: var(--crimson);
+  background: rgba(139, 18, 24, 0.04);
+  box-shadow: 0 0 0 3px rgba(139, 18, 24, 0.08);
+}
+
+.radio-card input:focus-visible + .radio-card-body {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.radio-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--espresso);
+}
+
+.radio-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.form-error {
+  margin: 0 0 0.85rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(166, 28, 36, 0.08);
+  border: 1px solid rgba(166, 28, 36, 0.28);
+  color: var(--error);
+  font-size: 0.88rem;
+}
+
+/* Spinner */
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Confirmation View */
+.confirmation-view {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.confirmation-view .section-subtitle {
+  margin: 0.5rem auto 1.5rem;
+  max-width: 42ch;
+}
+
+.check-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(139, 18, 24, 0.09);
+  color: var(--crimson);
+  margin-bottom: 1rem;
+}
+
+.site-footer {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  padding-top: 0.25rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 1.25rem 0.9rem 2.5rem;
+  }
+
+  .card-inner {
+    padding: 2rem 1.35rem;
+  }
+
+  .crest-img {
+    width: 152px;
+    height: 152px;
+  }
+
+  .field-row,
+  .radio-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .petal-3,
+  .petal-4 {
+    display: none;
+  }
+}
